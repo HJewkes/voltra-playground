@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Voltra Link Test",
+    "slug": "voltra-link-test",
+    "version": "1.0.0",
+    "platforms": ["ios"],
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.voltras.linktest",
+      "infoPlist": {
+        "UIBackgroundModes": ["bluetooth-central"],
+        "NSBluetoothAlwaysUsageDescription": "Voltra Link Test uses Bluetooth to check how long this device stays connected to your units."
+      }
+    }
+  }
+}

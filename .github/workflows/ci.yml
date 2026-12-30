@@ -108,3 +108,22 @@ jobs:
             --no-color \
             --no-score
 
+  # The Bluetooth link test app. Mock units only; the native build needs a Mac.
+  link-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: link-test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: link-test/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bundle
