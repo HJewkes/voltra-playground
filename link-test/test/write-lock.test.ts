@@ -140,3 +140,17 @@ test.each(['before connecting', 'after disconnecting'])('writes are refused %s',
 
   await expect(lock.write(new Uint8Array([1]))).rejects.toBeInstanceOf(WriteRefusedError);
 });
+
+test('the SDK client does not reconnect after a lost link', async () => {
+  const { client, unit } = await connectLocked();
+  const reconnecting = jest.fn();
+  client.subscribe((event) => {
+    if (event.type === 'reconnecting') reconnecting();
+  });
+
+  unit.simulateUnexpectedDisconnect();
+  await advance(60_000);
+
+  expect(reconnecting).not.toHaveBeenCalled();
+  expect(unit.connects).toBe(1);
+});
